@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "China model providers",
+    "description": "A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) in Settings. Adding one writes a normal model provider, so it appears with an API-key card under Settings → Models."
+  },
+  "catalog": {
+    "title": "China model providers",
+    "subtitle": "MaaS clouds, model vendors, aggregators and carriers — add a provider, then enter its API key here or under Models."
+  }
+}

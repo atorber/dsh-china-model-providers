@@ -1,0 +1,4 @@
+## 中国模型提供商：把国内主流 MaaS / 大模型服务商一键接成 DSH 的模型提供商。
+- insert:
+    - id: dsh-china-model-providers
+      name: dsh-china-model-providers

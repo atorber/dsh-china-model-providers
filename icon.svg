@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="中国模型提供商">
+  <g fill="#C35440">
+    <path d="M18 4 29.25 10.5 24 13.55 18 10.1 12 13.55 6.75 10.5Z"/>
+    <path transform="rotate(120 18 18)" d="M18 4 29.25 10.5 24 13.55 18 10.1 12 13.55 6.75 10.5Z"/>
+    <path transform="rotate(240 18 18)" d="M18 4 29.25 10.5 24 13.55 18 10.1 12 13.55 6.75 10.5Z"/>
+  </g>
+</svg>
