@@ -31,4 +31,13 @@ test('edit is inline and cancel preserves the search and sibling configurations'
   editor.props.props.onCancel();
   assert.equal(search().props.value,'Test');
   assert.equal(row().some(n=>n.type?.name==='AddCard'),false);
+  providers[0].enabled=true;
+  const actions=row().filter(n=>n.type==='button').map(n=>n.children[0]);
+  assert.deepEqual(actions,['编辑','停用','删除']);
+  row().find(n=>n.children.includes('删除')).props.onClick();
+  assert.ok(row().find(n=>n.children.includes('确认删除')));
+  row().find(n=>n.children.includes('取消')).props.onClick();
+  providers[0].enabled=false;
+  assert.equal(row().find(n=>n.children.includes('编辑')).props.disabled,true);
+  assert.equal(row().find(n=>n.children.includes('启用')).props.disabled,false);
 });
