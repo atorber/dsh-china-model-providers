@@ -2,7 +2,7 @@
   "name": "dsh-china-model-providers",
   "displayName": "中国模型提供商",
   "description": "在设置里提供中国主流大模型服务商的接入目录：阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等一键接入，接入后作为普通模型提供商出现在「设置 → 模型」中。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "dependencies": { "@deepseek-ai/schemastery": "3.20.0-alpha.2" },
   "license": "MIT",

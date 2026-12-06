@@ -104,3 +104,23 @@ test('editing prefers the draft key to a saved provider route',async()=>{
   assert.deepEqual(f.discovery(),{baseURL:'https://example.invalid/v1',api:'openai-completions',apiKey:'replacement-test-key'});
   assert.equal(f.result(),undefined);
 });
+
+test('editing can discover at the original address even when no separate key is reported',async()=>{
+  const f=fixture({keyConfigured:false});
+  assert.equal(f.text('获取可用模型').props.disabled,false);
+  f.text('获取可用模型').props.onClick();await new Promise(setImmediate);
+  assert.deepEqual(f.discovery(),{baseURL:'https://example.invalid/v1',api:'openai-completions',provider:'vendor'});
+  assert.ok(f.nodes().some(n=>n.type?.name==='ModelPicker'));
+  assert.equal(f.result(),undefined);
+});
+
+test('editing a different address does not reuse the original route credentials',async()=>{
+  const f=fixture();
+  const endpoint=f.by('value','https://example.invalid/v1');
+  endpoint.props.onChange({target:{value:'https://other.invalid/v1'}});
+  assert.equal(f.text('获取可用模型').props.disabled,true);
+  assert.ok(f.text('API 地址已修改。请输入新地址对应的 API 密钥，或恢复原地址后重试。'));
+  f.write('API 密钥','fixture-key');
+  f.text('获取可用模型').props.onClick();await new Promise(setImmediate);
+  assert.deepEqual(f.discovery(),{baseURL:'https://other.invalid/v1',api:'openai-completions',apiKey:'fixture-key'});
+});
